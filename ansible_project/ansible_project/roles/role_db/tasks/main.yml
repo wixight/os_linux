@@ -1,0 +1,10 @@
+---
+- name: Install Database package
+  apt:
+    name: redis-server
+    state: present
+
+- name: Ensure Database is started
+  service:
+    name: redis-server
+    state: started

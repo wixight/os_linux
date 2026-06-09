@@ -1,0 +1,4 @@
+---
+- name: Restart Application Service
+  debug:
+    msg: "Handler alert: Configuration file changed! Triggering application restart."

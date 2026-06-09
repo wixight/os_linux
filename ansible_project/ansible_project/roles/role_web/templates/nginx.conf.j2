@@ -1,0 +1,31 @@
+user nginx;
+worker_processes auto;
+pid /run/nginx.pid;
+
+events {
+    worker_connections 768;
+}
+
+http {
+    server {
+        listen {{ nginx_listen_port }};
+        server_name localhost;
+
+        location / {
+            root /var/www/html;
+            index index.html;
+            
+            {% if env_name == "staging" %}
+            add_header X-Environment "Staging-Development-Mode";
+            {% else %}
+            add_header X-Environment "Production-Secure-Mode";
+            {% endif %}
+        }
+        
+        {% for service in ['api', 'auth', 'metrics'] %}
+        location /{{ service }} {
+            proxy_pass http://127.0.0.1:8080/{{ service | lower }};
+        }
+        {% endfor %}
+    }
+}

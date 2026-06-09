@@ -1,0 +1,8 @@
+---
+- name: Deploy Complete Stack with Dependencies
+  hosts: all
+  become: yes
+  roles:
+    - { role: role_db, tags: [ 'db', 'install' ] }
+    - { role: role_web, tags: [ 'web', 'config' ] }
+    - { role: role_app, tags: [ 'app', 'deploy' ] }

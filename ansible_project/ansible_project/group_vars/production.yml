@@ -1,0 +1,6 @@
+---
+env_name: "production"
+nginx_listen_port: 80
+app_debug_mode: "false"
+db_host: "prod-db-server.local"
+db_user: "prod_admin"

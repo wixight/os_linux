@@ -1,0 +1,32 @@
+---
+- include_tasks: facts_processing.yml
+
+- name: Wait for database to start and open port 6379
+  wait_for:
+    host: "{{ db_host }}"
+    port: 6379
+    timeout: 30
+
+- name: Main Deployment Block
+  block:
+    - name: Ensure application directory exists
+      file:
+        path: /opt/myapp
+        state: directory
+        mode: '0755'
+
+    - name: Generate application configuration file
+      template:
+        src: app_config.json.j2
+        dest: /opt/myapp/config.json
+      notify: Restart Application Service
+
+  rescue:
+    - name: Rollback action on failure
+      debug:
+        msg: "Something went wrong! Executing rescue blocks and rolling back changes..."
+
+  always:
+    - name: Cleanup action
+      debug:
+        msg: "This task always runs, successfully cleaning up temporary deployment files."

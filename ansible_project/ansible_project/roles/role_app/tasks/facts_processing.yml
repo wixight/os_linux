@@ -1,0 +1,8 @@
+---
+- name: Extract loopback IP address using complex filters
+  set_fact:
+    filtered_node_ip: "{{ ansible_facts['all_ipv4_addresses'] | select('match', '^127\\.') | first | default(ansible_default_ipv4.address) }}"
+
+- name: Display filtered and transformed IP fact
+  debug:
+    msg: "Target Node IP captured via Jinja2 filters: {{ filtered_node_ip | upper }}"
